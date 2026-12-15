@@ -4,7 +4,7 @@ CURIO is a content-based TED Talks recommender with a Streamlit web interface. I
 "Personalized TED Talks Recommendation System Using Machine Learning". It analyses the transcripts and topic tags of
 4,005 TED Talks with TF-IDF and cosine similarity, and helps people find talks by liked talks, topics or a phrase.
 
-**Live app:** __LIVE_URL__
+**Live app:** https://curio-ted-talks-discovery.streamlit.app
 
 ![CURIO recommendations (light theme)](ted_discovery/screenshots/light_desktop_recommendations.png)
 

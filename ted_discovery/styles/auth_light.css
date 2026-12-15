@@ -1,8 +1,7 @@
 /* ===== Authentication in LIGHT mode (Login, Create account, Forgot, Reset). Loaded by pages/login.py only when the app theme is light.
    Palette only: ink #181320, paper #f9f6fe, #5a3e89, #86266b, #933f65. Every rule is scoped to the auth page. ===== */
-.stApp:has(.st-key-auth_card) .st-key-hero{--g:#181320;--gr:24,19,32}   /* the hero sets --g from the glass ink (pale); on the pale wash it must be ink */
-/* scrim: a pale wash so the footage stays visible but the page reads as light */
-.stApp:has(.st-key-auth_card) .stage-hero .scrim{background:radial-gradient(ellipse 60% 70% at 50% 50%,rgba(249,246,254,.28) 0%,rgba(249,246,254,.62) 100%),linear-gradient(to bottom,rgba(249,246,254,.7) 0%,rgba(249,246,254,.35) 30%,rgba(249,246,254,.6) 100%)!important}
+/* The background footage is the same in both themes (no pale wash); only the card below follows the light theme. */
+.stApp:has(.st-key-auth_card) .st-key-auth_card{--g:#181320;--gr:24,19,32}   /* card text uses ink on the pale glass; the header keeps the pale ink */
 /* card: pale translucent glass */
 .stApp:has(.st-key-auth_card) .st-key-auth_card{--a1:rgba(90,62,137,.96);--a2:rgba(134,38,107,.96);--aline:rgba(134,38,107,.5);
   background:linear-gradient(145deg,rgba(249,246,254,.8) 0%,rgba(249,246,254,.68) 100%)!important;border:1px solid rgba(90,62,137,.5)!important;
@@ -42,12 +41,6 @@
 .stApp:has(.st-key-auth_card) .auth-msg{color:#181320;border-color:rgba(90,62,137,.55)!important}
 .stApp:has(.st-key-auth_card) .auth-msg.err{background:rgba(147,63,101,.18);border-left-color:#933f65}
 .stApp:has(.st-key-auth_card) .auth-msg.ok{background:rgba(90,62,137,.16);border-left-color:#5a3e89}
-/* header + footer sit on the pale wash, so they use ink */
-.stApp:has(.st-key-auth_card) .st-key-vhead [data-testid="stPageLink"] a,.stApp:has(.st-key-auth_card) .st-key-vhead [data-testid="stPageLink"] p,
-.stApp:has(.st-key-auth_card) .st-key-brand a,.stApp:has(.st-key-auth_card) .st-key-brand p{color:#181320!important}
-.stApp:has(.st-key-auth_card) .st-key-nav_login a{border-color:#181320!important;color:#181320!important;background:rgba(249,246,254,.6)!important}
-.stApp:has(.st-key-auth_card) .st-key-theme_toggle button{background:rgba(249,246,254,.6)!important;border-color:#181320!important}
-.stApp:has(.st-key-auth_card) .st-key-theme_toggle button p,.stApp:has(.st-key-auth_card) .st-key-nav_menu [data-testid="stPopover"] button p{color:#181320!important}
 /* browser autofill must keep the theme fill and ink text (Chrome paints a pale blue otherwise) */
 .stApp:has(.st-key-auth_card) .st-key-auth_card input:-webkit-autofill,.stApp:has(.st-key-auth_card) .st-key-auth_card input:-webkit-autofill:hover,
 .stApp:has(.st-key-auth_card) .st-key-auth_card input:-webkit-autofill:focus,.stApp:has(.st-key-auth_card) .st-key-auth_card input:-webkit-autofill:active{

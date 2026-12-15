@@ -392,12 +392,13 @@ def part_auththeme(base):
                     shot = np.asarray(Image.open(io.BytesIO(p.screenshot())).convert("L"), float)
                     br = p.evaluate("(()=>{const r=document.querySelector('.st-key-auth_card').getBoundingClientRect();return [r.left,r.top,r.width,r.height]})()")
                     l, t, w, h = [int(x) for x in br]; v["page"] = float(shot.mean()); v["card"] = float(shot[t+h//3:t+h-5, l+10:l+w-10].mean())
-                    lums[(os_t, app_t, name)] = v["page"]
+                    lums[(os_t, app_t, name)] = (v["page"], v["card"])
                     want_ink = INK if app_t == "light" else PALE
                     check(f"{tag} {name}: heading uses the {app_t} palette ink", v["title"] == want_ink, v["title"])
                     check(f"{tag} {name}: header brand + field labels use the theme ink", v["brand"] == want_ink and rgb(v["label"]) == rgb(want_ink), f'{v["brand"]} {v["label"]}')
                     if app_t == "light":
-                        check(f"{tag} {name}: light surface (page {v['page']:.0f} > 150, card {v['card']:.0f} > 190)", v["page"] > 150 and v["card"] > 190)
+                        # Design rule: the background footage is identical in both themes; only the card turns light.
+                        check(f"{tag} {name}: light card on the clear footage (card {v['card']:.0f} > 170)", v["card"] > 170)
                         check(f"{tag} {name}: input fill is the light paper, not white/blue", v["inputbg"] in ("rgba(249, 246, 254, 0.96)", "rgb(249, 246, 254)"), v["inputbg"])
                         check(f"{tag} {name}: input text is ink and reads >= 7:1 on the fill", v["inputtext"] == INK and cr(v["inputtext"], "rgb(249, 246, 254)") >= 7, v["inputtext"])
                         check(f"{tag} {name}: primary button label is pale on the purple gradient", v["submit"] == "rgb(249, 246, 254)", v["submit"])
@@ -439,8 +440,10 @@ def part_auththeme(base):
                 b.close()
     for os_t in ("light", "dark"):
         for name in ("login", "signup", "forgot", "reset"):
-            d = lums[(os_t, "light", name)] - lums[(os_t, "dark", name)]
-            check(f"[OS {os_t}] {name}: light and dark are visibly different (page luminance gap {d:.0f} > 80)", d > 80)
+            (pl, cl), (pd_, cd) = lums[(os_t, "light", name)], lums[(os_t, "dark", name)]
+            check(f"[OS {os_t}] {name}: light and dark cards are visibly different (card luminance gap {cl - cd:.0f} > 80)", cl - cd > 80)
+            # the page is mostly footage; the light card itself lifts the page mean a little, so allow a modest gap
+            check(f"[OS {os_t}] {name}: background footage looks the same in both themes (page gap {pl - pd_:.0f} < 45)", abs(pl - pd_) < 45)
 
 M6_DIR = os.environ.get("M6_SHOTS", "/tmp/m6/shots")
 

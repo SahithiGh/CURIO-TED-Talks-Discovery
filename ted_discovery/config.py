@@ -14,7 +14,10 @@ from typing import List, Optional
 
 APP_DIR = Path(__file__).resolve().parent
 STATIC_DIR = APP_DIR / "static"
-STATIC_URL = "/app/static"             # Streamlit static serving (server.enableStaticServing = true)
+# Streamlit static serving (server.enableStaticServing = true). Relative on purpose: Streamlit Community Cloud serves the
+# app under /~/+/, where an absolute /app/static/... returns the Cloud page instead of the file (no fonts, no videos).
+# Every CURIO page URL is one segment deep (/, /discover, ...), so the relative path resolves correctly everywhere.
+STATIC_URL = "app/static"
 MIN_STREAMLIT = (1, 46)
 
 ROOT_MARKERS = ("data_manager.py", "recommendation_engine.py")

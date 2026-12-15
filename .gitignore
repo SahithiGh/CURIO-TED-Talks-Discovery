@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+ted_discovery/.streamlit/secrets.toml
+
+# Local user data (accounts, saved talks, dev reset links) - never commit
+ted_discovery/data/*
+!ted_discovery/data/.gitkeep
+*.db
+*.db-journal
+*.sqlite3
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,4 @@
+# Extra tools for running the tests (not needed to run the app).
+-r requirements.txt
+pytest>=7.0
+playwright>=1.40   # browser tests in scripts/ (then run: playwright install chromium)
